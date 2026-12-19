@@ -1,0 +1,59 @@
+
+const express = require("express");
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+app.use(express.json());
+app.use(express.static("public"));
+
+app.get("/api/status", (req, res) => {
+  res.json({
+    name: "BINBOSPEED MORIARTY",
+    version: "2027.1.0",
+    status: "online",
+    message: "Prediction platform ready"
+  });
+});
+
+app.get("/", (req, res) => {
+  res.send(`
+    <html>
+      <head>
+        <title>BINBOSPEED MORIARTY 2027</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <style>
+          body {
+            background: #101827;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 60px 20px;
+          }
+          h1 { color: #38d9a9; }
+          .panel {
+            max-width: 500px;
+            margin: 30px auto;
+            padding: 25px;
+            background: #1e293b;
+            border-radius: 16px;
+          }
+        </style>
+      </head>
+      <body>
+        <h1>BINBOSPEED</h1>
+        <h2>MORIARTY 2027</h2>
+        <div class="panel">
+          <h3>AI Prediction Platform</h3>
+          <p>Advanced analytics and intelligent prediction engine.</p>
+          <p>System status: Online</p>
+          <p>Version 2027.1.0</p>
+        </div>
+      </body>
+    </html>
+  `);
+});
+
+app.listen(PORT, "0.0.0.0", () => {
+  console.log("BINBOSPEED MORIARTY is running on port " + PORT);
+});
