@@ -1,0 +1,13 @@
+{
+  "name": "binbospeed-moriarty-2027",
+  "version": "2027.1.0",
+  "private": true,
+  "description": "BINBOSPEED MORIARTY AI Prediction Platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
